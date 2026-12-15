@@ -72,7 +72,7 @@ export default function HomePage() {
                 alt={hero.image.alt}
                 priority
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className={`relative aspect-[4/3] w-full object-cover sm:aspect-[4/5] ${corners}`}
+                className={`hero-photo relative aspect-[4/3] w-full object-cover sm:aspect-[4/5] ${corners}`}
               />
             </div>
             <div className="mt-9 flex items-center gap-3 sm:absolute sm:-left-2 sm:bottom-6 sm:mt-0 sm:max-w-[17.5rem] sm:rounded-sm sm:border sm:border-line sm:bg-surface sm:p-4 sm:shadow-xl sm:shadow-ink/15 lg:-left-12 lg:bottom-12">

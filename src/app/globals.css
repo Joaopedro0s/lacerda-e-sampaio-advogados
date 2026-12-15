@@ -131,6 +131,33 @@
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--line, 0) * 120ms);
 }
 
+/* Foto do hero: abre de baixo para cima ao carregar; parallax leve (40 px) com a rolagem onde o navegador suporta */
+.hero-photo {
+  animation: hero-photo-open 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-photo-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes hero-photo-drift {
+  to {
+    transform: translateY(40px);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .hero-photo {
+    animation:
+      hero-photo-open 1s cubic-bezier(0.22, 1, 0.36, 1) both,
+      hero-photo-drift linear both;
+    animation-timeline: auto, scroll();
+    animation-range: normal, 0 100vh;
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
