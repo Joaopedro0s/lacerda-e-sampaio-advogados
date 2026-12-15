@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, MessageCircle, Phone, Star } from "lucide-react";
 import { AreaCard } from "@/components/AreaCard";
+import { CountUp } from "@/components/CountUp";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LineReveal } from "@/components/LineReveal";
@@ -90,7 +91,9 @@ export default function HomePage() {
             {site.trustNumbers.map((n) => (
               <div key={n.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-sm text-muted">{n.label}</dt>
-                <dd className="font-serif text-3xl text-brass-ink sm:text-4xl">{n.value}</dd>
+                <dd className="font-serif text-3xl text-brass-ink sm:text-4xl">
+                  <CountUp value={n.value} />
+                </dd>
               </div>
             ))}
           </dl>
