@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {/* sem JavaScript, o conteúdo com fade-in fica visível */}
         <noscript>
-          <style>{".reveal{opacity:1;transform:none}"}</style>
+          <style>{".reveal,.line-word{opacity:1;transform:none}"}</style>
         </noscript>
         <SiteShell>{children}</SiteShell>
         <JsonLd data={organizationLd()} />

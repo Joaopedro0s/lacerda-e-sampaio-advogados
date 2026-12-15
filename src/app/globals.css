@@ -113,6 +113,24 @@
   transform: none;
 }
 
+/* Título do hero por linha (ver components/LineReveal.tsx) */
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para descendentes (g, p, ç) não serem cortados pela máscara */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.line-word {
+  display: inline-block;
+  transform: translateY(110%);
+}
+.line-reveal.is-ready .line-word {
+  transform: none;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--line, 0) * 120ms);
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -130,7 +148,8 @@
     animation: none !important;
     transition: none !important;
   }
-  .reveal {
+  .reveal,
+  .line-word {
     opacity: 1;
     transform: none;
   }

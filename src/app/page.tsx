@@ -4,6 +4,7 @@ import { ArrowRight, Clock, MessageCircle, Phone, Star } from "lucide-react";
 import { AreaCard } from "@/components/AreaCard";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { LineReveal } from "@/components/LineReveal";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Reveal } from "@/components/Reveal";
 import { CtaPanel, Heading, IconCircle, Section } from "@/components/Section";
@@ -49,7 +50,7 @@ export default function HomePage() {
         <div className="wrap relative grid gap-14 pb-14 pt-12 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
           <div>
             <p className="eyebrow">{hero.eyebrow}</p>
-            <h1 className="mt-6 text-[2.5rem] font-medium md:text-6xl xl:text-[4.1rem]">{hero.title}</h1>
+            <LineReveal text={hero.title} className="mt-6 text-[2.5rem] font-medium md:text-6xl xl:text-[4.1rem]" />
             <p className="lead mt-6 max-w-xl">{hero.subtitle}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/contato" className="btn btn-primary">
