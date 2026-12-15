@@ -8,8 +8,8 @@ import { useEffect } from "react";
 export function SmoothScroll() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // offset = scroll-padding-top (6rem) para âncoras não ficarem sob o cabeçalho fixo
-    const lenis = new Lenis({ lerp: 0.1, autoRaf: true, anchors: { offset: -96 } });
+    // âncoras ficam com o salto nativo: respeita scroll-padding-top e leva o foco (link "Pular para o conteúdo")
+    const lenis = new Lenis({ lerp: 0.1, autoRaf: true });
     return () => lenis.destroy();
   }, []);
   return null;
