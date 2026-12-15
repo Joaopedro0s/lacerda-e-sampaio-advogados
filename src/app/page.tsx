@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, MessageCircle, Phone, Star } from "lucide-react";
 import { AreaCard } from "@/components/AreaCard";
+import { CountUp } from "@/components/CountUp";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { LineReveal } from "@/components/LineReveal";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Reveal } from "@/components/Reveal";
 import { CtaPanel, Heading, IconCircle, Section } from "@/components/Section";
@@ -49,7 +51,7 @@ export default function HomePage() {
         <div className="wrap relative grid gap-14 pb-14 pt-12 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
           <div>
             <p className="eyebrow">{hero.eyebrow}</p>
-            <h1 className="mt-6 text-[2.5rem] font-medium md:text-6xl xl:text-[4.1rem]">{hero.title}</h1>
+            <LineReveal text={hero.title} className="mt-6 text-[2.5rem] font-medium md:text-6xl xl:text-[4.1rem]" />
             <p className="lead mt-6 max-w-xl">{hero.subtitle}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/contato" className="btn btn-primary">
@@ -71,7 +73,7 @@ export default function HomePage() {
                 alt={hero.image.alt}
                 priority
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className={`relative aspect-[4/3] w-full object-cover sm:aspect-[4/5] ${corners}`}
+                className={`hero-photo relative aspect-[4/3] w-full object-cover sm:aspect-[4/5] ${corners}`}
               />
             </div>
             <div className="mt-9 flex items-center gap-3 sm:absolute sm:-left-2 sm:bottom-6 sm:mt-0 sm:max-w-[17.5rem] sm:rounded-sm sm:border sm:border-line sm:bg-surface sm:p-4 sm:shadow-xl sm:shadow-ink/15 lg:-left-12 lg:bottom-12">
@@ -89,7 +91,9 @@ export default function HomePage() {
             {site.trustNumbers.map((n) => (
               <div key={n.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-sm text-muted">{n.label}</dt>
-                <dd className="font-serif text-3xl text-brass-ink sm:text-4xl">{n.value}</dd>
+                <dd className="font-serif text-3xl text-brass-ink sm:text-4xl">
+                  <CountUp value={n.value} />
+                </dd>
               </div>
             ))}
           </dl>
