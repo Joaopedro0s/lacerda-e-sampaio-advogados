@@ -3,6 +3,7 @@ import { Figtree, Fraunces } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import { organizationLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
         <SiteShell>{children}</SiteShell>
         <JsonLd data={organizationLd()} />
+        <SmoothScroll />
       </body>
     </html>
   );

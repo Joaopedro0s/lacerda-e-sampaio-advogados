@@ -21,6 +21,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
+  /* Lenis cuida da suavização; o smooth nativo brigaria com ele */
+  html.lenis {
+    scroll-behavior: auto;
+  }
   body {
     background: var(--paper);
     color: var(--ink);
