@@ -158,6 +158,29 @@
   }
 }
 
+/* Linha dourada sob os títulos de seção, desenhada ao entrar na tela (scroll-driven; sem suporte, já aparece pronta) */
+main h2:not(.sr-only, .eyebrow, .font-sans)::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 0.45em;
+  background: var(--brass);
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  main h2:not(.sr-only, .eyebrow, .font-sans)::after {
+    animation: draw-line linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 35%;
+  }
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
